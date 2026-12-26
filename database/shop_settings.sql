@@ -1,0 +1,21 @@
+
+  CREATE TABLE "SHOP_SETTINGS" 
+   (	"SETTING_KEY" VARCHAR2(40), 
+	"SETTING_VALUE" VARCHAR2(300), 
+	"DESCRIPTION" VARCHAR2(200), 
+	"UPDATED_BY" VARCHAR2(100), 
+	"UPDATED_AT" DATE DEFAULT sysdate, 
+	"SHOP_ID" NUMBER DEFAULT 1 NOT NULL ENABLE, 
+	 PRIMARY KEY ("SETTING_KEY")
+  USING INDEX  ENABLE
+   ) ;
+
+  CREATE OR REPLACE EDITIONABLE TRIGGER "SHOP_SETTINGS_BIU" 
+before insert or update on shop_settings
+for each row
+begin
+  :new.updated_by := coalesce(sys_context('APEX$SESSION','APP_USER'), user);
+  :new.updated_at := sysdate;
+end;
+/
+ALTER TRIGGER "SHOP_SETTINGS_BIU" ENABLE;
