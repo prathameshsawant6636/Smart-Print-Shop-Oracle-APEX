@@ -1,46 +1,112 @@
-# Smart Print Shop
+<p align="center"><img src="assets/banner.svg" alt="Smart Print Shop" width="100%"></p>
 
-A print shop management application built with **Oracle APEX** and **Oracle Database**. Customers upload a file, choose print options and get a token number. The shop owner manages orders, rates, paper stock and expenses.
 
-## Features
 
-**Customer**
-- Upload PDF, DOCX, JPG or PNG files and see the price
-- Pay by UPI or at the shop
-- Check order status and queue position using a token number
-- Print an order receipt
-- Browse government and online services offered by the shop
+<p align="center">
 
-**Shop owner**
-- Admin dashboard with orders, income, expenses and profit
-- Manage print rates and expenses
-- Track paper stock with low-stock alerts
-- Shop settings (such as UPI ID)
+<img src="https://img.shields.io/badge/Oracle-APEX-F80000?style=for-the-badge\&logo=oracle\&logoColor=white" alt="Oracle APEX">
 
-## Project structure
+<img src="https://img.shields.io/badge/PL%2FSQL-Backend-4f46e5?style=for-the-badge" alt="PL/SQL">
+
+<img src="https://img.shields.io/badge/JavaScript-UI-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black" alt="JavaScript">
+
+</p>
+
+
+
+<p align="center"><b>Upload → Pay → Get Token → Collect.</b> A print shop management system.</p>
+
+
+
+\## ✨ Features
+
+
+
+| 🧑 Customer | 🏪 Shop owner |
+
+|---|---|
+
+| 📤 Upload PDF, DOCX, JPG, PNG | 📊 Income and profit dashboard |
+
+| 💳 Pay by UPI or at the shop | ₹ Manage print rates |
+
+| 🎫 Token number and live queue | 📄 Low-stock paper alerts |
+
+| 🧾 Printable receipt | 💰 Expense tracking |
+
+| 🏛️ Browse shop services | ⚙️ Shop settings |
+
+
+
+\## 🔄 How it works
+
+
+
+```mermaid
+
+flowchart LR
+
+&#x20;   A\[📤 Upload] --> B\[💳 Payment] --> C\[🎫 Token] --> D\[🖨️ Print] --> E\[✅ Collect]
+
+```
+
+
+
+\## 📸 Screenshots
+
+
+
+<p align="center">
+
+<img src="screenshots/Screenshot%202026-12-26%20191710.png" width="49%" alt="Screenshot 1">
+
+<img src="screenshots/Screenshot%202026-12-26%20191910.png" width="49%" alt="Screenshot 2">
+
+<img src="screenshots/Screenshot%202026-12-26%20192008.png" width="49%" alt="Screenshot 3">
+
+<img src="screenshots/Screenshot%202026-12-26%20195201.png" width="49%" alt="Screenshot 4">
+
+</p>
+
+
+
+\## 📁 Project structure
+
+
 
 | Folder | Contents |
+
 |---|---|
+
 | `application/` | Oracle APEX application export |
-| `database/` | Table scripts and the `ps_auth` package |
+
+| `database/` | Table scripts and `ps\_auth` package |
+
 | `screenshots/` | Application screenshots |
 
-## Setup
 
-1. Run the table scripts in `database/` in your Oracle schema (parent tables first).
-2. Run `database/ps_auth.sql`.
-3. Import the SQL file from `application/` in APEX App Builder.
-4. In the authorization scheme **IS Shop Admin**, replace `owner@example.com` with your admin username.
-5. Add your own starting data:
-   - `shops`: an `ACTIVE` shop with shop code `smartprint` and your username in uppercase as owner
-   - `print_rates`: rates for A4 and A3, `BW` and `COLOR`
-   - `paper_stock`: A4 and A3 stock
-   - `app_admins`: your username with role `OWNER`
-   - `shop_settings`: `UPI_ID`
-   - `gov_services`: the services you offer
 
-## Known limitations
+\## 🚀 Setup
 
-- Registration writes to `ps_shops` and `ps_rates`, while the application pages use `shops` and `print_rates`. A newly registered shop is therefore not fully connected yet.
-- Some pages and reports are not yet filtered by shop, so the application is best used for a single shop.
-- The export and table scripts do not include sample data.
+
+
+1\. Run the table scripts in `database/`, then `ps\_auth.sql`.
+
+2\. Import the file from `application/` in APEX App Builder.
+
+3\. In \*\*IS Shop Admin\*\*, replace `owner@example.com` with your admin username.
+
+4\. Add your own shop, rates, paper stock, admin, settings and services data.
+
+
+
+\## 🛣️ Roadmap
+
+
+
+\- Connect new shop registration with the main tables
+
+\- Filter all pages by shop
+
+\- Add sample data scripts
+
